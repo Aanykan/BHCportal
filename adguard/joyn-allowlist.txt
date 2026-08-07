@@ -2,32 +2,56 @@
 ! Description: Unblocks Joyn streaming when DNS filters trigger adblocker detection / broken playback
 ! Homepage: https://adguard.velko-design.de
 ! Expires: 7 days
+! Version: 1.1
 !
-! Paste into: Filters → Custom filtering rules
-! Or add as DNS Allowlist URL (raw GitHub link to this file)
+! Usage:
+!   A) Filters → DNS allowlists → Add allowlist (preferred)
+!   B) Filters → Custom filtering rules → paste
+!   C) ./scripts/apply-joyn-allowlist.sh (API merge)
 
-! --- Core Joyn domains ---
+! --- Core Joyn (covers most *.joyn.de already) ---
 @@||joyn.de^$important
+
+! --- Explicit Joyn APIs / player backends (clarity + older AGH parsers) ---
 @@||api.joyn.de^$important
 @@||auth.joyn.de^$important
 @@||cdn.joyn.de^$important
 @@||www.joyn.de^$important
+@@||static.joyn.de^$important
+@@||images.joyn.de^$important
 
-! --- Playback / resume (often blocked by aggressive lists) ---
+! --- Playback resume / telemetry required by the app ---
 @@||heartbeats.prd.data.s.joyn.de^$important
 @@||heartbeats.prd.g.joyn.de^$important
+@@||event-collector.prd.data.s.joyn.de^$important
+@@||data.s.joyn.de^$important
+
+! --- Ad stack Joyn needs to START the player (SSA / Yospace) ---
 @@||ad-client.mediafe-prd.s.joyn.de^$important
 @@||hybrid-prd.ad-prd.s.joyn.de^$important
-@@||event-collector.prd.data.s.joyn.de^$important
-
-! --- Player CDN & ad-tech required for stream start ---
+@@||mediafe-prd.s.joyn.de^$important
+@@||ad-prd.s.joyn.de^$important
 @@||yospace.com^$important
+
+! --- Player CDN (scripts + VOD playout) ---
 @@||route71.net^$important
+@@||aws.route71.net^$important
 @@||joyn-vod-prd.akamaized.net^$important
+@@||akamaized.net^$important
+
+! --- ProSiebenSat.1 / Joyn ad & measurement partners ---
 @@||sqrt-5041.de^$important
 @@||71i.de^$important
+@@||ad.71i.de^$important
+@@||adserver.71i.de^$important
 
-! --- Consent / measurement often required by the player ---
+! --- Consent / IVW / analytics that often trip "Adblocker erkannt" ---
 @@||usercentrics.eu^$important
 @@||script.ioam.de^$important
 @@||ioam.de^$important
+@@||iocnt.net^$important
+@@||cws.conviva.com^$important
+@@||conviva.com^$important
+@@||nmrodam.com^$important
+@@||youborafds01.com^$important
+@@||launchdarkly.com^$important

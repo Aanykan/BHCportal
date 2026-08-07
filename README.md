@@ -2,6 +2,7 @@
 
 ## AdGuard / Joyn
 
-Joyn blockiert Streaming, wenn AdGuard Home wichtige Domains filtert. Fertige Allowlist und Anleitung:
+Joyn blockiert Streaming, wenn AdGuard Home wichtige Domains filtert.
 
-→ [`adguard/README.md`](./adguard/README.md)
+- Allowlist: [`adguard/joyn-allowlist.txt`](./adguard/joyn-allowlist.txt)
+- Anleitung + API-Skripte: [`adguard/README.md`](./adguard/README.md)
