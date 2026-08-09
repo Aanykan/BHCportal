@@ -1,68 +1,52 @@
-# Joyn + AdGuard Home (Magenta TV)
+# Streaming + AdGuard Home (Joyn & Paramount+)
 
-Joyn zeigt auf Magenta TV „Adblocker deaktivieren“, wenn DNS-Filter Werbe-/Mess-Domains blockieren. Joyn prüft gezielt Domains wie DoubleClick, Google Syndication, Amazon Ads — Allowlists allein reichen oft nicht dauerhaft.
+Wenn AdGuard aus ist, gehen Joyn und Paramount+ — bestätigt. Ursache sind also DNS-Filter, keine Magenta-TV-Störung.
 
-## Magenta TV: zuverlässiger Fix (empfohlen)
+Beide Apps brauchen Werbe-/Mess-Domains (`doubleclick`, `dai.google.com`, Yospace, …). Block → Stream stirbt oder „Adblocker deaktivieren“.
 
-**Filterung nur für die Magenta-TV-Box ausschalten** — Rest des Netzes bleibt gefiltert.
+## Magenta TV `192.168.2.135` — stabiler Fix
 
-### Per UI
+**Nur für diese Box Filterung aus** (Rest des Netzes bleibt geschützt):
 
-1. Joyn auf Magenta TV starten, bis die Fehlermeldung kommt  
-2. AdGuard → **Abfragelog** → Client der Magenta-Box notieren (IP)  
-3. **Einstellungen → Client-Einstellungen → Client hinzufügen**  
-   - Name: `Magenta TV`  
-   - IP (oder MAC) der Box  
-   - **Globale Einstellungen verwenden: aus**  
-   - **Filterung verwenden: aus**  
-4. Speichern  
-5. Magenta TV neu starten, Joyn erneut öffnen  
+1. AdGuard wieder **aktivieren**
+2. **Einstellungen → Client-Einstellungen → Client hinzufügen**
+   - Name: `Magenta TV`
+   - ID/IP: `192.168.2.135`
+   - Globale Einstellungen: **aus**
+   - Filterung: **aus**
+3. Speichern → Magenta TV neu starten
+4. Joyn und Paramount+ testen
 
-### Per Skript
+Oder per Skript (mit Login):
 
 ```bash
-cd adguard
 export AGH_URL="https://adguard.velko-design.de"
 export AGH_USER="admin"
-export AGH_PASS='DEIN_PASSWORT'
-chmod +x scripts/*.sh
-
-./scripts/disable-filtering-for-client.sh --list
-./scripts/disable-filtering-for-client.sh --ip 192.168.X.Y --name "Magenta TV"
+export AGH_PASS='...'
+./scripts/disable-filtering-for-client.sh --ip 192.168.2.135 --name "Magenta TV"
 ```
 
-## Zusätzlich: Joyn-Allowlist (für andere Geräte)
+## Allowlist für andere Geräte (optional)
 
-Wenn Handy/Browser Joyn nutzen sollen, ohne die Filter komplett auszuschalten:
+Datei: [`streaming-allowlist.txt`](./streaming-allowlist.txt) (Joyn + Paramount+)
 
-### DNS-Freigabeliste
-
-**Filter → DNS-Freigabelisten → hinzufügen**
+**Filter → DNS-Freigabelisten → hinzufügen:**
 
 ```text
-https://raw.githubusercontent.com/Aanykan/BHCportal/cursor/joyn-adguard-allowlist-b1de/adguard/joyn-allowlist.txt
+https://raw.githubusercontent.com/Aanykan/BHCportal/cursor/joyn-adguard-allowlist-b1de/adguard/streaming-allowlist.txt
 ```
 
-v1.2 enthält Anti-Adblock-Probe-Domains (`doubleclick.net`, `googlesyndication.com`, `amazon-adsystem.com`, `yieldlab.net`, …).
-
-### Oder API-Merge
+Enthält u. a. Paramount+ (`paramountplus.com`, `cbsi.com`, `dai.google.com`, `pubads.g.doubleclick.net`) und Joyn (Yospace, Heartbeats, Probe-Domains).
 
 ```bash
-./scripts/apply-joyn-allowlist.sh
+ALLOWLIST_FILE=./streaming-allowlist.txt ./scripts/apply-joyn-allowlist.sh
 ./scripts/check-joyn-hosts.sh
 ```
 
-## Schnell-Check im Abfragelog
+## Warum Allowlist allein oft scheitert
 
-Während die Joyn-Meldung auf Magenta TV steht, im Log nach **blockiert** filtern für diesen Client. Typische Treffer:
+Joyn/Paramount+ wechseln Probe-Domains. Auf Magenta TV ist **Client ohne Filter** zuverlässiger als eine immer längere Whitelist.
 
-- `doubleclick.net` / `googlesyndication.com`
-- `amazon-adsystem.com` / `flashtalking.com` / `yieldlab.net`
-- `yospace.com` / `*.ad-prd.s.joyn.de` / `route71.net`
-- `usercentrics.eu` / `script.ioam.de`
+## Check im Abfragelog
 
-→ **Entsperren**, oder besser Client-Filter aus (oben).
-
-## Grenzen
-
-Joyn FREE braucht Werbung. DNS-Blocking dieser Domains = Sperre. Auf Magenta TV ist **Client ohne Filter** die stabile Lösung; komplett werbefreies Joyn FREE ist damit nicht realistisch.
+Mit AdGuard an und Stream-Fehler: Log für `192.168.2.135` nach **blockiert** filtern — Treffer mit **Entsperren**, oder Client-Filter aus.

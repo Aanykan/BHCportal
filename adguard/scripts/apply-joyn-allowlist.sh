@@ -15,14 +15,14 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ALLOWLIST_FILE="${ALLOWLIST_FILE:-$ROOT/joyn-allowlist.txt}"
+ALLOWLIST_FILE="${ALLOWLIST_FILE:-$ROOT/streaming-allowlist.txt}"
 AGH_URL="${AGH_URL:-https://adguard.velko-design.de}"
 AGH_USER="${AGH_USER:-}"
 AGH_PASS="${AGH_PASS:-}"
 AGH_MODE="${AGH_MODE:-merge}"
-AGH_ALLOWLIST_URL="${AGH_ALLOWLIST_URL:-https://raw.githubusercontent.com/Aanykan/BHCportal/cursor/joyn-adguard-allowlist-b1de/adguard/joyn-allowlist.txt}"
-MARKER_BEGIN="! --- BEGIN joyn-allowlist (managed) ---"
-MARKER_END="! --- END joyn-allowlist (managed) ---"
+AGH_ALLOWLIST_URL="${AGH_ALLOWLIST_URL:-https://raw.githubusercontent.com/Aanykan/BHCportal/cursor/joyn-adguard-allowlist-b1de/adguard/streaming-allowlist.txt}"
+MARKER_BEGIN="! --- BEGIN streaming-allowlist (managed) ---"
+MARKER_END="! --- END streaming-allowlist (managed) ---"
 
 if [[ -z "$AGH_USER" || -z "$AGH_PASS" ]]; then
   echo "Set AGH_USER and AGH_PASS (AdGuard Home login)." >&2

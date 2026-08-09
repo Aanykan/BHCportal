@@ -28,6 +28,15 @@ HOSTS=(
   usercentrics.eu
   script.ioam.de
   cws.conviva.com
+  www.paramountplus.com
+  paramountplus.com
+  dai.google.com
+  pubads.g.doubleclick.net
+  imasdk.googleapis.com
+  cbsi.com
+  dpm.demdex.net
+  doubleclick.net
+  googlesyndication.com
 )
 
 if [[ -z "$AGH_USER" || -z "$AGH_PASS" ]]; then

@@ -1,19 +1,10 @@
-! Title: Joyn Allowlist for AdGuard Home
-! Description: Unblocks Joyn (incl. Magenta TV) when DNS filters trigger "Adblocker deaktivieren"
-! Homepage: https://adguard.velko-design.de
-! Expires: 7 days
-! Version: 1.2
-!
-! IMPORTANT for Magenta TV:
-!   Allowlists alone often fail because Joyn probes rotating ad networks.
-!   Prefer: disable filtering for the Magenta TV client (see README).
-!
-! Usage:
-!   A) Filters → DNS allowlists → Add allowlist
-!   B) Filters → Custom filtering rules → paste
-!   C) ./scripts/apply-joyn-allowlist.sh
+! Deprecated filename — use streaming-allowlist.txt (Joyn + Paramount+).
+! Kept so older instructions / URLs still work.
 
-! --- Core Joyn ---
+! Title: Joyn Allowlist for AdGuard Home (alias → streaming-allowlist)
+! Include: streaming-allowlist.txt content follows
+
+! ========== JOYN ==========
 @@||joyn.de^$important
 @@||api.joyn.de^$important
 @@||auth.joyn.de^$important
@@ -21,63 +12,95 @@
 @@||www.joyn.de^$important
 @@||static.joyn.de^$important
 @@||images.joyn.de^$important
-
-! --- Playback resume / telemetry ---
 @@||heartbeats.prd.data.s.joyn.de^$important
 @@||heartbeats.prd.g.joyn.de^$important
 @@||event-collector.prd.data.s.joyn.de^$important
 @@||data.s.joyn.de^$important
-
-! --- SSA / Yospace (player will not start without these) ---
 @@||ad-client.mediafe-prd.s.joyn.de^$important
 @@||hybrid-prd.ad-prd.s.joyn.de^$important
 @@||mediafe-prd.s.joyn.de^$important
 @@||ad-prd.s.joyn.de^$important
 @@||yospace.com^$important
-
-! --- Player CDN ---
 @@||route71.net^$important
 @@||aws.route71.net^$important
 @@||joyn-vod-prd.akamaized.net^$important
-@@||akamaized.net^$important
-
-! --- ProSiebenSat.1 partners ---
 @@||sqrt-5041.de^$important
 @@||71i.de^$important
 @@||ad.71i.de^$important
 @@||adserver.71i.de^$important
-
-! --- Consent / IVW / QoS ---
 @@||usercentrics.eu^$important
 @@||script.ioam.de^$important
 @@||ioam.de^$important
 @@||iocnt.net^$important
-@@||cws.conviva.com^$important
-@@||conviva.com^$important
-@@||nmrodam.com^$important
-@@||youborafds01.com^$important
-@@||launchdarkly.com^$important
 
-! --- Anti-adblock probe domains (Joyn checks these; block = "Adblocker erkannt") ---
-! Source: Pi-hole community reports for Joyn on Smart TV / Fire TV
+! ========== PARAMOUNT+ ==========
+@@||paramountplus.com^$important
+@@||www.paramountplus.com^$important
+@@||pplusstatic.com^$important
+@@||wwwimage-us.pplusstatic.com^$important
+@@||cbsi.com^$important
+@@||cbsig.net^$important
+@@||thumbnails.cbsig.net^$important
+@@||cbsaavideo.com^$important
+@@||vod-gcs-cedexis.cbsaavideo.com^$important
+@@||ads.play.cbsi.video^$important
+@@||saa.cbsi.com^$important
+@@||saa.paramountplus.com^$important
+@@||theplatform.com^$important
+@@||link.theplatform.com^$important
+@@||cbsinteractive.hb.omtrdc.net^$important
+@@||cbsi.com.ssl.sc.omtrdc.net^$important
+@@||cbs.hb-api.omtrdc.net^$important
+@@||dai.google.com^$important
+@@||imasdk.googleapis.com^$important
+@@||pubads.g.doubleclick.net^$important
+@@||partnerad.l.doubleclick.net^$important
+@@||dpm.demdex.net^$important
+@@||control.kochava.com^$important
+@@||kvinit-prod.api.kochava.com^$important
+@@||cdn.branch.io^$important
+@@||api2.branch.io^$important
+@@||cdn.cookielaw.org^$important
+@@||tags.tiqcdn.com^$important
+@@||mobile-collector.newrelic.com^$important
+@@||tv.rlcdn.com^$important
+@@||brightline.tv^$important
+@@||cdn-media.brightline.tv^$important
+
+! ========== SHARED ==========
+@@||akamaized.net^$important
 @@||doubleclick.net^$important
 @@||ad.doubleclick.net^$important
 @@||googlesyndication.com^$important
 @@||ade.googlesyndication.com^$important
+@@||pagead2.googlesyndication.com^$important
 @@||googleadservices.com^$important
 @@||amazon-adsystem.com^$important
 @@||aax-eu.amazon-adsystem.com^$important
+@@||c.amazon-adsystem.com^$important
 @@||flashtalking.com^$important
 @@||servedby.flashtalking.com^$important
 @@||yieldlab.net^$important
 @@||ad.yieldlab.net^$important
 @@||probe.yieldlab.net^$important
 @@||2mdn.net^$important
+@@||s0.2mdn.net^$important
 @@||moatads.com^$important
 @@||scorecardresearch.com^$important
+@@||sb.scorecardresearch.com^$important
+@@||udm.scorecardresearch.com^$important
 @@||imrworldwide.com^$important
 @@||seccdn-gl.imrworldwide.com^$important
+@@||sdk.imrworldwide.com^$important
+@@||secure-dcr.imrworldwide.com^$important
+@@||cws.conviva.com^$important
+@@||conviva.com^$important
+@@||nmrodam.com^$important
+@@||youborafds01.com^$important
+@@||launchdarkly.com^$important
 @@||webtrekk.net^$important
 @@||theadex.com^$important
 @@||braze.eu^$important
+@@||braze.com^$important
 @@||optimizely.com^$important
+@@||aaxads.com^$important
