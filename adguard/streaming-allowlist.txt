@@ -1,0 +1,127 @@
+! Title: Streaming Allowlist (Joyn + Paramount+) for AdGuard Home
+! Description: Unblocks Joyn and Paramount+ when DNS filters break playback / show adblocker warnings
+! Homepage: https://adguard.velko-design.de
+! Expires: 7 days
+! Version: 2.0
+!
+! Magenta TV (192.168.2.135): prefer disabling filtering for that client.
+! Allowlists help other devices; on Magenta TV they often still fail.
+!
+! Usage:
+!   Filters → DNS allowlists → Add allowlist (this file raw URL)
+!   or paste into Custom filtering rules
+!   or ./scripts/apply-joyn-allowlist.sh (ALLOWLIST_FILE points here)
+
+! ========== JOYN ==========
+@@||joyn.de^$important
+@@||api.joyn.de^$important
+@@||auth.joyn.de^$important
+@@||cdn.joyn.de^$important
+@@||www.joyn.de^$important
+@@||static.joyn.de^$important
+@@||images.joyn.de^$important
+@@||heartbeats.prd.data.s.joyn.de^$important
+@@||heartbeats.prd.g.joyn.de^$important
+@@||event-collector.prd.data.s.joyn.de^$important
+@@||data.s.joyn.de^$important
+@@||ad-client.mediafe-prd.s.joyn.de^$important
+@@||hybrid-prd.ad-prd.s.joyn.de^$important
+@@||mediafe-prd.s.joyn.de^$important
+@@||ad-prd.s.joyn.de^$important
+@@||yospace.com^$important
+@@||route71.net^$important
+@@||aws.route71.net^$important
+@@||joyn-vod-prd.akamaized.net^$important
+@@||sqrt-5041.de^$important
+@@||71i.de^$important
+@@||ad.71i.de^$important
+@@||adserver.71i.de^$important
+@@||usercentrics.eu^$important
+@@||script.ioam.de^$important
+@@||ioam.de^$important
+@@||iocnt.net^$important
+
+! ========== PARAMOUNT+ (incl. ad-supported / with ads) ==========
+! Confirmed blocked in live query log (AdGuard DNS filter):
+!   saa.paramountplus.com  ← Adobe analytics; breaks Paramount+ with ads
+@@||paramountplus.com^$important
+@@||saa.paramountplus.com^$important
+@@||splice.paramountplus.com^$important
+@@||splice-media.paramountplus.com^$important
+@@||www.intl.paramountplus.com^$important
+@@||www.paramountplus.com^$important
+@@||pplusstatic.com^$important
+@@||wwwimage-us.pplusstatic.com^$important
+@@||cbsi.com^$important
+@@||cbsig.net^$important
+@@||thumbnails.cbsig.net^$important
+@@||cbsaavideo.com^$important
+@@||vod-gcs-cedexis.cbsaavideo.com^$important
+@@||ads.play.cbsi.video^$important
+@@||saa.cbsi.com^$important
+@@||theplatform.com^$important
+@@||link.theplatform.com^$important
+@@||cbsinteractive.hb.omtrdc.net^$important
+@@||cbsi.com.ssl.sc.omtrdc.net^$important
+@@||cbs.hb-api.omtrdc.net^$important
+@@||omtrdc.net^$important
+
+! Google DAI / ads — required for Paramount+ WITH ADS plan
+@@||dai.google.com^$important
+@@||imasdk.googleapis.com^$important
+@@||pubads.g.doubleclick.net^$important
+@@||partnerad.l.doubleclick.net^$important
+@@||securepubads.g.doubleclick.net^$important
+@@||pagead2.googlesyndication.com^$important
+@@||tpc.googlesyndication.com^$important
+
+! Paramount analytics / SDK often required by the app
+@@||dpm.demdex.net^$important
+@@||control.kochava.com^$important
+@@||kvinit-prod.api.kochava.com^$important
+@@||cdn.branch.io^$important
+@@||api2.branch.io^$important
+@@||cdn.cookielaw.org^$important
+@@||tags.tiqcdn.com^$important
+@@||mobile-collector.newrelic.com^$important
+@@||tv.rlcdn.com^$important
+@@||brightline.tv^$important
+@@||cdn-media.brightline.tv^$important
+
+! ========== SHARED (Joyn + Paramount+ anti-adblock / player) ==========
+@@||akamaized.net^$important
+@@||doubleclick.net^$important
+@@||ad.doubleclick.net^$important
+@@||googlesyndication.com^$important
+@@||ade.googlesyndication.com^$important
+@@||pagead2.googlesyndication.com^$important
+@@||googleadservices.com^$important
+@@||amazon-adsystem.com^$important
+@@||aax-eu.amazon-adsystem.com^$important
+@@||c.amazon-adsystem.com^$important
+@@||flashtalking.com^$important
+@@||servedby.flashtalking.com^$important
+@@||yieldlab.net^$important
+@@||ad.yieldlab.net^$important
+@@||probe.yieldlab.net^$important
+@@||2mdn.net^$important
+@@||s0.2mdn.net^$important
+@@||moatads.com^$important
+@@||scorecardresearch.com^$important
+@@||sb.scorecardresearch.com^$important
+@@||udm.scorecardresearch.com^$important
+@@||imrworldwide.com^$important
+@@||seccdn-gl.imrworldwide.com^$important
+@@||sdk.imrworldwide.com^$important
+@@||secure-dcr.imrworldwide.com^$important
+@@||cws.conviva.com^$important
+@@||conviva.com^$important
+@@||nmrodam.com^$important
+@@||youborafds01.com^$important
+@@||launchdarkly.com^$important
+@@||webtrekk.net^$important
+@@||theadex.com^$important
+@@||braze.eu^$important
+@@||braze.com^$important
+@@||optimizely.com^$important
+@@||aaxads.com^$important
