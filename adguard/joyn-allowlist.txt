@@ -33,8 +33,12 @@
 @@||ioam.de^$important
 @@||iocnt.net^$important
 
-! ========== PARAMOUNT+ ==========
+! ========== PARAMOUNT+ (with ads) ==========
 @@||paramountplus.com^$important
+@@||saa.paramountplus.com^$important
+@@||splice.paramountplus.com^$important
+@@||splice-media.paramountplus.com^$important
+@@||www.intl.paramountplus.com^$important
 @@||www.paramountplus.com^$important
 @@||pplusstatic.com^$important
 @@||wwwimage-us.pplusstatic.com^$important
@@ -45,16 +49,19 @@
 @@||vod-gcs-cedexis.cbsaavideo.com^$important
 @@||ads.play.cbsi.video^$important
 @@||saa.cbsi.com^$important
-@@||saa.paramountplus.com^$important
 @@||theplatform.com^$important
 @@||link.theplatform.com^$important
 @@||cbsinteractive.hb.omtrdc.net^$important
 @@||cbsi.com.ssl.sc.omtrdc.net^$important
 @@||cbs.hb-api.omtrdc.net^$important
+@@||omtrdc.net^$important
 @@||dai.google.com^$important
 @@||imasdk.googleapis.com^$important
 @@||pubads.g.doubleclick.net^$important
 @@||partnerad.l.doubleclick.net^$important
+@@||securepubads.g.doubleclick.net^$important
+@@||pagead2.googlesyndication.com^$important
+@@||tpc.googlesyndication.com^$important
 @@||dpm.demdex.net^$important
 @@||control.kochava.com^$important
 @@||kvinit-prod.api.kochava.com^$important

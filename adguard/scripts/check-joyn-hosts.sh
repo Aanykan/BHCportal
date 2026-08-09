@@ -30,8 +30,12 @@ HOSTS=(
   cws.conviva.com
   www.paramountplus.com
   paramountplus.com
+  saa.paramountplus.com
+  splice.paramountplus.com
+  splice-media.paramountplus.com
   dai.google.com
   pubads.g.doubleclick.net
+  securepubads.g.doubleclick.net
   imasdk.googleapis.com
   cbsi.com
   dpm.demdex.net

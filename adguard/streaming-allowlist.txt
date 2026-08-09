@@ -41,8 +41,14 @@
 @@||ioam.de^$important
 @@||iocnt.net^$important
 
-! ========== PARAMOUNT+ ==========
+! ========== PARAMOUNT+ (incl. ad-supported / with ads) ==========
+! Confirmed blocked in live query log (AdGuard DNS filter):
+!   saa.paramountplus.com  ← Adobe analytics; breaks Paramount+ with ads
 @@||paramountplus.com^$important
+@@||saa.paramountplus.com^$important
+@@||splice.paramountplus.com^$important
+@@||splice-media.paramountplus.com^$important
+@@||www.intl.paramountplus.com^$important
 @@||www.paramountplus.com^$important
 @@||pplusstatic.com^$important
 @@||wwwimage-us.pplusstatic.com^$important
@@ -53,18 +59,21 @@
 @@||vod-gcs-cedexis.cbsaavideo.com^$important
 @@||ads.play.cbsi.video^$important
 @@||saa.cbsi.com^$important
-@@||saa.paramountplus.com^$important
 @@||theplatform.com^$important
 @@||link.theplatform.com^$important
 @@||cbsinteractive.hb.omtrdc.net^$important
 @@||cbsi.com.ssl.sc.omtrdc.net^$important
 @@||cbs.hb-api.omtrdc.net^$important
+@@||omtrdc.net^$important
 
-! Google DAI / ads Paramount+ needs to start streams
+! Google DAI / ads — required for Paramount+ WITH ADS plan
 @@||dai.google.com^$important
 @@||imasdk.googleapis.com^$important
 @@||pubads.g.doubleclick.net^$important
 @@||partnerad.l.doubleclick.net^$important
+@@||securepubads.g.doubleclick.net^$important
+@@||pagead2.googlesyndication.com^$important
+@@||tpc.googlesyndication.com^$important
 
 ! Paramount analytics / SDK often required by the app
 @@||dpm.demdex.net^$important
