@@ -1,8 +1,8 @@
 # BHCportal
 
-## AdGuard / Joyn
+## AdGuard / Streaming
 
-Joyn blockiert Streaming, wenn AdGuard Home wichtige Domains filtert.
+Joyn & Paramount+ brechen mit aktivem AdGuard Home (Magenta TV: `192.168.2.135`).
 
-- Allowlist: [`adguard/joyn-allowlist.txt`](./adguard/joyn-allowlist.txt)
-- Anleitung + API-Skripte: [`adguard/README.md`](./adguard/README.md)
+- Allowlist: [`adguard/streaming-allowlist.txt`](./adguard/streaming-allowlist.txt)
+- Anleitung (Client-Ausnahme empfohlen): [`adguard/README.md`](./adguard/README.md)
